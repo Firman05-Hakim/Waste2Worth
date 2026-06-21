@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Service Appointment - WASTE2WORTH</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary: #d4af37;
+            --secondary: #8B5A2B;
+            --accent: #FFD700;
+            --dark: #3a2a0f;
+            --light: #fff9e6;
+            --success: #4CAF50;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            background: url('https://images.unsplash.com/photo-1605000797499-95a51c5269ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            position: relative;
+            color: white;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: 1;
+        }
+        
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 2;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .title {
+            position: relative;
+            z-index: 2;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+            letter-spacing: 1px;
+        }
+        
+        .title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--accent), var(--primary));
+            border-radius: 2px;
+        }
+        
+        .container {
+            position: relative;
+            z-index: 2;
+            background-color: var(--light);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            border: 2px solid var(--primary);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            transition: all 0.5s ease;
+            color: var(--dark);
+        }
+        
+        .container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+        
+        .header {
+            margin-bottom: 1.5rem;
+            padding: 0.8rem;
+            font-weight: 600;
+            font-size: 1.3rem;
+            color: var(--secondary);
+            border-radius: 8px;
+            background: linear-gradient(to right, rgba(255, 215, 0, 0.2), rgba(255, 215, 0, 0.1));
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.4),
+                transparent
+            );
+            transition: 0.5s;
+        }
+        
+        .header:hover::before {
+            left: 100%;
+        }
+        
+        .form-group {
+            margin-bottom: 1.2rem;
+            position: relative;
+            text-align: left;
+        }
+        
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+            font-size: 0.95rem;
+        }
+        
+        .input-container {
+            position: relative;
+        }
+        
+        .input-container i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--secondary);
+            z-index: 2;
+        }
+        
+        select, input[type="date"], input[type="text"] {
+            width: 100%;
+            padding: 0.8rem 1rem 0.8rem 2.5rem;
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            background-color: white;
+            font-size: 1rem;
+            color: var(--dark);
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        select:focus, input:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(139, 90, 43, 0.2);
+        }
+        
+        .button {
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            color: var(--dark);
+            font-weight: 600;
+            padding: 0.9rem;
+            border: none;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.6);
+        }
+        
+        .button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.4),
+                transparent
+            );
+            transition: 0.5s;
+        }
+        
+        .button:hover::before {
+            left: 100%;
+        }
+        
+        .details-btn {
+            background: linear-gradient(45deg, var(--success), #2E7D32);
+            color: white;
+        }
+        
+        .details-btn:hover {
+            background: linear-gradient(45deg, #2E7D32, var(--success));
+        }
+        
+        .details-box {
+            width: 100%;
+            height: 120px;
+            background-color: white;
+            margin: 1rem 0;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: left;
+            overflow-y: auto;
+            color: var(--dark);
+            border: 2px solid var(--primary);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .service-details {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .confirm-btn {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @media (max-width: 480px) {
+            .title {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="back-btn" onclick="window.history.back()">‹</button>
+    <div class="title">WASTE2WORTH</div>
+    
+    <div class="container">
+        <div class="header"><i class="fas fa-concierge-bell"></i> PREMIUM SERVICE APPOINTMENT</div>
+        
+        <div class="form-group">
+            <label for="state"><i class="fas fa-map-marked-alt"></i> Select Your State</label>
+            <div class="input-container">
+                <i class="fas fa-map"></i>
+                <select id="state" required>
+                    <option value="">Select Your State</option>
+                    <option value="Johor">Johor</option>
+                    <option value="Kedah">Kedah</option>
+                    <option value="Kelantan">Kelantan</option>
+                    <option value="Melaka">Melaka</option>
+                    <option value="Negeri Sembilan">Negeri Sembilan</option>
+                    <option value="Pahang">Pahang</option>
+                    <option value="Perak">Perak</option>
+                    <option value="Perlis">Perlis</option>
+                    <option value="Pulau Pinang">Pulau Pinang</option>
+                    <option value="Sabah">Sabah</option>
+                    <option value="Sarawak">Sarawak</option>
+                    <option value="Selangor">Selangor</option>
+                    <option value="Terengganu">Terengganu</option>
+                    <option value="W.P. Kuala Lumpur">W.P. Kuala Lumpur</option>
+                    <option value="W.P. Labuan">W.P. Labuan</option>
+                    <option value="W.P. Putrajaya">W.P. Putrajaya</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="address"><i class="fas fa-home"></i> Enter Your Address</label>
+            <div class="input-container">
+                <i class="fas fa-map-marker-alt"></i>
+                <input type="text" id="address" placeholder="Full address including postal code" required>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="date"><i class="fas fa-calendar-day"></i> Select Preferred Date</label>
+            <div class="input-container">
+                <i class="fas fa-clock"></i>
+                <input type="date" id="date" required>
+            </div>
+        </div>
+        
+        <button class="button details-btn" id="showDetails">
+            <i class="fas fa-info-circle"></i> VIEW SERVICE DETAILS
+        </button>
+        
+        <div class="details-box service-details" id="serviceDetails">
+            <h4><i class="fas fa-star"></i> Premium Service Includes:</h4>
+            <ul style="list-style-type: none; padding-left: 5px;">
+                <li><i class="fas fa-check" style="color: var(--success);"></i> Priority waste collection scheduling</li>
+                <li><i class="fas fa-check" style="color: var(--success);"></i> Weekly pickup at your doorstep</li>
+                <li><i class="fas fa-check" style="color: var(--success);"></i> Dedicated customer service representative</li>
+                <li><i class="fas fa-check" style="color: var(--success);"></i> Monthly recycling report</li>
+                <li><i class="fas fa-check" style="color: var(--success);"></i> Exclusive rewards program</li>
+            </ul>
+        </div>
+        
+        <a href="subscriberssuccessbooking.html">
+            <button class="button confirm-btn" id="confirmBtn">
+                <i class="fas fa-check-circle"></i> CONFIRM APPOINTMENT
+            </button>
+        </a>
+    </div>
+
+    <script>
+        // Animation on load
+        document.querySelector('.container').style.opacity = '0';
+        document.querySelector('.container').style.transform = 'translateY(20px)';
+        
+        setTimeout(() => {
+            document.querySelector('.container').style.transition = 'all 0.5s ease-out';
+            document.querySelector('.container').style.opacity = '1';
+            document.querySelector('.container').style.transform = 'translateY(0)';
+        }, 100);
+        
+        // Show service details
+        document.getElementById('showDetails').addEventListener('click', function() {
+            const detailsBox = document.getElementById('serviceDetails');
+            const confirmBtn = document.getElementById('confirmBtn');
+            
+            if (detailsBox.style.display === 'block') {
+                detailsBox.style.display = 'none';
+                confirmBtn.style.display = 'none';
+                this.innerHTML = '<i class="fas fa-info-circle"></i> VIEW SERVICE DETAILS';
+            } else {
+                detailsBox.style.display = 'block';
+                confirmBtn.style.display = 'block';
+                this.innerHTML = '<i class="fas fa-eye-slash"></i> HIDE DETAILS';
+            }
+        });
+        
+        // Confirm appointment
+        document.getElementById('confirmBtn').addEventListener('click', function() {
+            // Simple validation
+            const state = document.getElementById('state').value;
+            const address = document.getElementById('address').value;
+            const date = document.getElementById('date').value;
+            
+            if (!state || !address || !date) {
+                alert('Please fill in all fields before confirming');
+                return;
+            }
+            
+            // In a real app, you would submit the form here
+            alert('Success! Your appointment has been confirmed');
+            this.innerHTML = '<i class="fas fa-check-circle"></i> APPOINTMENT CONFIRMED';
+            this.style.background = 'linear-gradient(45deg, #4CAF50, #2E7D32)';
+            this.style.color = 'white';
+        });
+    </script>
+</body>
+</html>

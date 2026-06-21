@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WASTE2WORTH - Rewards Program</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #d4af37;
+            --primary-light: #f8e48c;
+            --primary-dark: #8b6508;
+            --secondary: #4CAF50;
+            --accent: #FFD700;
+            --white: #ffffff;
+            --light-gray: #f5f5f5;
+            --dark-gray: #333333;
+            --text: #222222;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: var(--text);
+            min-height: 100vh;
+            position: relative;
+            padding-bottom: 80px;
+        }
+
+        /* Header */
+        .app-header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .app-header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .app-header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .back-btn {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 1.5rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Points Display */
+        .points-card {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: var(--dark-gray);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .points-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 70%);
+            animation: rotate 15s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .points-card h2 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+
+        .points-amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+            position: relative;
+        }
+
+        .points-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            position: relative;
+        }
+
+        /* Rewards Section */
+        .rewards-section {
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title i {
+            margin-right: 0.5rem;
+        }
+
+        /* Reward Items */
+        .reward-item {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .reward-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .reward-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            object-fit: cover;
+            margin-right: 1rem;
+            border: 2px solid var(--primary-light);
+        }
+
+        .reward-details {
+            flex: 1;
+        }
+
+        .reward-name {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: var(--dark-gray);
+        }
+
+        .reward-description {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .reward-points {
+            font-size: 0.9rem;
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+
+        .claim-btn {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: var(--dark-gray);
+            border: none;
+            border-radius: 25px;
+            padding: 0.6rem 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px rgba(212, 175, 55, 0.3);
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+        }
+
+        .claim-btn i {
+            margin-right: 0.3rem;
+        }
+
+        .claim-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--white);
+            display: flex;
+            justify-content: space-around;
+            padding: 0.7rem 0;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #666;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+            flex: 1;
+            max-width: 33%;
+        }
+
+        .nav-item i {
+            font-size: 1.4rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .nav-item.active {
+            color: var(--primary-dark);
+        }
+
+        .nav-item:hover {
+            transform: translateY(-3px);
+            color: var(--primary-dark);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin: 1.5rem 0;
+        }
+
+        .progress-title {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background-color: var(--light-gray);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 4px;
+            width: 25%;
+            transition: width 0.5s ease;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            .main-content {
+                padding: 1rem;
+            }
+            
+            .points-amount {
+                font-size: 2rem;
+            }
+            
+            .reward-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .reward-image {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+            
+            .claim-btn {
+                margin-top: 0.5rem;
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="app-header">
+        <button class="back-btn" onclick="window.history.back()">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+        <h1>Golden Drops Rewards</h1>
+        <p>Earn points for sustainable actions</p>
+    </header>
+
+    <main class="main-content">
+        <!-- Points Display -->
+        <div class="points-card">
+            <h2>Your Current Points</h2>
+            <div class="points-amount">1,250</div>
+            <div class="points-label">WASTE2WORTH Points</div>
+        </div>
+
+        <!-- Progress to next reward -->
+        <div class="progress-container">
+            <div class="progress-title">
+                <span>Next Reward: 1,500 points</span>
+                <span>250/1,500</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 17%;"></div>
+            </div>
+        </div>
+
+        <!-- Available Rewards -->
+        <div class="rewards-section">
+            <h2 class="section-title">
+                <i class="fas fa-gift"></i> Available Rewards
+            </h2>
+            
+            <div class="reward-item">
+                <img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Thermos" class="reward-image">
+                <div class="reward-details">
+                    <h3 class="reward-name">Stainless Steel Thermos</h3>
+                    <p class="reward-description">Premium 304 stainless steel, keeps drinks hot/cold for hours</p>
+                    <div class="reward-points">1,000 points</div>
+                </div>
+                <button class="claim-btn">
+                    <i class="fas fa-gift"></i> Claim
+                </button>
+            </div>
+            
+            <div class="reward-item">
+                <img src="https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="T-Shirt" class="reward-image">
+                <div class="reward-details">
+                    <h3 class="reward-name">Limited Edition T-Shirt</h3>
+                    <p class="reward-description">Organic cotton with eco-friendly print</p>
+                    <div class="reward-points">1,500 points</div>
+                </div>
+                <button class="claim-btn" disabled>
+                    <i class="fas fa-lock"></i> Need 250 more
+                </button>
+            </div>
+            
+            <div class="reward-item">
+                <img src="https://i0.wp.com/orangebloomhomestead.com/wp-content/uploads/2021/11/4985353-White-frontthumb1638088570.jpg?fit=2000%2C2000&ssl=1" alt="Tote Bag" class="reward-image">
+                <div class="reward-details">
+                    <h3 class="reward-name">Recycled Tote Bag</h3>
+                    <p class="reward-description">Made from 100% recycled materials</p>
+                    <div class="reward-points">800 points</div>
+                </div>
+                <button class="claim-btn">
+                    <i class="fas fa-gift"></i> Claim
+                </button>
+            </div>
+        </div>
+
+        <!-- How to Earn Points -->
+        <div class="rewards-section">
+            <h2 class="section-title">
+                <i class="fas fa-coins"></i> Earn More Points
+            </h2>
+            
+            <div class="reward-item">
+                <img src="https://images.unsplash.com/photo-1588591795084-1770cb3be374?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Recycle" class="reward-image">
+                <div class="reward-details">
+                    <h3 class="reward-name">Recycle with Us</h3>
+                    <p class="reward-description">50 points per kg of recyclables</p>
+                </div>
+            </div>
+            
+            <div class="reward-item">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Referral" class="reward-image">
+                <div class="reward-details">
+                    <h3 class="reward-name">Refer a Friend</h3>
+                    <p class="reward-description">200 points for each successful referral</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bottom Navigation (Now with 3 items) -->
+    <nav class="bottom-nav">
+        <a href="home_page.html" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-award"></i>
+            <span>Rewards</span>
+        </a>
+        <a href="profile.html" class="nav-item">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </a>
+    </nav>
+
+    <script>
+        // Simple animation when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            const pointsCard = document.querySelector('.points-card');
+            const rewardItems = document.querySelectorAll('.reward-item');
+            
+            pointsCard.style.opacity = '0';
+            pointsCard.style.transform = 'translateY(20px)';
+            
+            rewardItems.forEach((item, index) => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(20px)';
+                item.style.transitionDelay = `${index * 0.1}s`;
+            });
+            
+            setTimeout(() => {
+                pointsCard.style.transition = 'all 0.5s ease-out';
+                pointsCard.style.opacity = '1';
+                pointsCard.style.transform = 'translateY(0)';
+                
+                rewardItems.forEach(item => {
+                    item.style.transition = 'all 0.5s ease-out';
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateY(0)';
+                });
+            }, 100);
+            
+            // Claim button functionality
+            const claimButtons = document.querySelectorAll('.claim-btn:not([disabled])');
+            claimButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    this.innerHTML = '<i class="fas fa-check"></i> Claimed!';
+                    this.style.background = 'linear-gradient(135deg, #4CAF50, #2E7D32)';
+                    this.style.color = 'white';
+                    setTimeout(() => {
+                        this.disabled = true;
+                    }, 500);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Approve Subscribers - WASTE2WORTH Admin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #34495e;
+            --accent: #3498db;
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #1a252f;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark);
+            min-height: 100vh;
+        }
+        
+        .admin-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .back-btn {
+            background: none;
+            border: none;
+            color: var(--accent);
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .subscriber-list {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+        
+        .list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 25px;
+            background-color: var(--light);
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .list-header h2 {
+            font-size: 1.3rem;
+            color: var(--secondary);
+        }
+        
+        .search-filter {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .search-box {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            min-width: 250px;
+        }
+        
+        .filter-select {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: white;
+        }
+        
+        .subscriber-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .subscriber-table th {
+            text-align: left;
+            padding: 15px 20px;
+            background-color: var(--light);
+            color: var(--secondary);
+            font-weight: 600;
+        }
+        
+        .subscriber-table td {
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+            vertical-align: middle;
+        }
+        
+        .subscriber-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .subscriber-table tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent);
+        }
+        
+        .user-details h4 {
+            font-weight: 600;
+            margin-bottom: 3px;
+            color: var(--secondary);
+        }
+        
+        .user-details p {
+            font-size: 0.8rem;
+            color: #7f8c8d;
+        }
+        
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            display: inline-block;
+        }
+        
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-approved {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .status-rejected {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .payment-amount {
+            font-weight: 600;
+            color: var(--secondary);
+        }
+        
+        .payment-method {
+            font-size: 0.8rem;
+            color: #7f8c8d;
+            margin-top: 3px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 8px 15px;
+            border-radius: 5px;
+            border: none;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .btn i {
+            font-size: 0.8rem;
+        }
+        
+        .btn-show {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        .btn-approve {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .btn-reject {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .admin-container {
+                padding: 20px;
+            }
+            
+            .list-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+                padding: 15px;
+            }
+            
+            .search-filter {
+                width: 100%;
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .search-box, .filter-select {
+                width: 100%;
+            }
+            
+            .subscriber-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <div class="header">
+            <h1><i class="fas fa-users"></i> LIST OF SUBSCRIBERS ACCOUNT</h1>
+            <button class="back-btn" onclick="window.location.href='homepageadmin.html'">
+                <i class="fas fa-chevron-left"></i> BACK
+            </button>
+        </div>
+    </div>
+    
+        
+        <div class="subscriber-list">
+            <div class="list-header">
+                <h2>Pending Approval</h2>
+                <div class="search-filter">
+                    <input type="text" class="search-box" placeholder="Search subscribers...">
+                    <select class="filter-select">
+                        <option>All Status</option>
+                        <option>Pending</option>
+                        <option>Approved</option>
+                        <option>Rejected</option>
+                    </select>
+                </div>
+            </div>
+            
+            <table class="subscriber-table">
+                <thead>
+                    <tr>
+                        <th>Subscriber</th>
+                        <th>Subscription Plan</th>
+                        <th>Payment Details</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="user-info">
+                                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="User" class="user-avatar">
+                                <div class="user-details">
+                                    <h4>Sarah Johnson</h4>
+                                    <p>sarah@example.com</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <strong>Premium</strong>
+                            <p>6 months</p>
+                        </td>
+                        <td>
+                            <div class="payment-amount">$89.94</div>
+                            <div class="payment-method">Credit Card (****4242)</div>
+                        </td>
+                        <td>
+                            <span class="status-badge status-pending">Pending</span>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn btn-show" onclick="showDetails(1)">
+                                    <i class="fas fa-eye"></i> SHOW
+                                </button>
+                                <button class="btn btn-approve" onclick="approveSubscriber(1)">
+                                    <i class="fas fa-check"></i> APPROVE
+                                </button>
+                                <button class="btn btn-reject" onclick="rejectSubscriber(1)">
+                                    <i class="fas fa-times"></i> REJECT
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="user-info">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User" class="user-avatar">
+                                <div class="user-details">
+                                    <h4>Michael Brown</h4>
+                                    <p>michael@example.com</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <strong>Basic</strong>
+                            <p>1 month</p>
+                        </td>
+                        <td>
+                            <div class="payment-amount">$14.99</div>
+                            <div class="payment-method">PayPal</div>
+                        </td>
+                        <td>
+                            <span class="status-badge status-pending">Pending</span>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn btn-show" onclick="showDetails(2)">
+                                    <i class="fas fa-eye"></i> SHOW
+                                </button>
+                                <button class="btn btn-approve" onclick="approveSubscriber(2)">
+                                    <i class="fas fa-check"></i> APPROVE
+                                </button>
+                                <button class="btn btn-reject" onclick="rejectSubscriber(2)">
+                                    <i class="fas fa-times"></i> REJECT
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="user-info">
+                                <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="User" class="user-avatar">
+                                <div class="user-details">
+                                    <h4>Emily Davis</h4>
+                                    <p>emily@example.com</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <strong>Premium</strong>
+                            <p>12 months</p>
+                        </td>
+                        <td>
+                            <div class="payment-amount">$159.88</div>
+                            <div class="payment-method">Bank Transfer</div>
+                        </td>
+                        <td>
+                            <span class="status-badge status-pending">Pending</span>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn btn-show" onclick="showDetails(3)">
+                                    <i class="fas fa-eye"></i> SHOW
+                                </button>
+                                <button class="btn btn-approve" onclick="approveSubscriber(3)">
+                                    <i class="fas fa-check"></i> APPROVE
+                                </button>
+                                <button class="btn btn-reject" onclick="rejectSubscriber(3)">
+                                    <i class="fas fa-times"></i> REJECT
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        function showDetails(subscriberId) {
+            alert(`Showing details for subscriber ID: ${subscriberId}`);
+            // In a real app, this would open a modal or redirect to detail page
+            // window.location.href = `subscriber-details.html?id=${subscriberId}`;
+        }
+        
+        function approveSubscriber(subscriberId) {
+            if (confirm(`Are you sure you want to APPROVE this subscriber?`)) {
+                alert(`Subscriber ${subscriberId} approved successfully!`);
+                // In a real app, you would send an API request to update status
+                // Then update the UI or redirect
+                const row = document.querySelector(`tr:nth-child(${subscriberId + 1})`);
+                if (row) {
+                    row.querySelector('.status-badge').className = 'status-badge status-approved';
+                    row.querySelector('.status-badge').textContent = 'Approved';
+                }
+            }
+        }
+        
+        function rejectSubscriber(subscriberId) {
+            if (confirm(`Are you sure you want to REJECT this subscriber?`)) {
+                const reason = prompt("Please enter rejection reason:");
+                if (reason !== null) {
+                    alert(`Subscriber ${subscriberId} rejected. Reason: ${reason}`);
+                    // In a real app, you would send an API request with the reason
+                    const row = document.querySelector(`tr:nth-child(${subscriberId + 1})`);
+                    if (row) {
+                        row.querySelector('.status-badge').className = 'status-badge status-rejected';
+                        row.querySelector('.status-badge').textContent = 'Rejected';
+                    }
+                }
+            }
+        }
+        
+        // Search functionality
+        document.querySelector('.search-box').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const rows = document.querySelectorAll('.subscriber-table tbody tr');
+            
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(searchTerm) ? '' : 'none';
+            });
+        });
+        
+        // Filter functionality
+        document.querySelector('.filter-select').addEventListener('change', function(e) {
+            const filterValue = e.target.value;
+            const rows = document.querySelectorAll('.subscriber-table tbody tr');
+            
+            if (filterValue === 'All Status') {
+                rows.forEach(row => row.style.display = '');
+                return;
+            }
+            
+            rows.forEach(row => {
+                const status = row.querySelector('.status-badge').textContent;
+                row.style.display = status.includes(filterValue) ? '' : 'none';
+            });
+        });
+    </script>
+</body>
+</html>

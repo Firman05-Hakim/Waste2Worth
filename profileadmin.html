@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Profile - WASTE2WORTH</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #34495e;
+            --accent: #3498db;
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --dark: #1a252f;
+            --light: #ecf0f1;
+            --admin-accent: #d4af37;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            position: relative;
+            color: white;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1;
+        }
+        
+        .admin-container {
+            position: relative;
+            z-index: 2;
+            background-color: var(--light);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            border: 2px solid var(--admin-accent);
+            color: var(--dark);
+        }
+        
+        .admin-badge {
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            background-color: var(--danger);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header {
+            margin-bottom: 1.5rem;
+            padding: 0.8rem;
+            font-weight: 600;
+            font-size: 1.5rem;
+            color: var(--secondary);
+            border-radius: 8px;
+            background: linear-gradient(to right, rgba(52, 152, 219, 0.2), rgba(52, 152, 219, 0.1));
+        }
+        
+        .profile-container {
+            position: relative;
+            margin: 0 auto 1.5rem;
+            width: 120px;
+            height: 120px;
+        }
+        
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--admin-accent);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .change-photo {
+            position: absolute;
+            bottom: -10px;
+            right: -10px;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, var(--admin-accent), #FFD700);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            border: 2px solid white;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+        
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 2px solid var(--admin-accent);
+            border-radius: 8px;
+            background-color: white;
+            font-size: 1rem;
+            color: var(--dark);
+        }
+        
+        .button {
+            background: linear-gradient(45deg, var(--admin-accent), #FFD700);
+            color: var(--dark);
+            font-weight: 600;
+            padding: 1rem;
+            border: none;
+            border-radius: 50px;
+            width: 100%;
+            cursor: pointer;
+            margin-top: 1rem;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+        
+        .button:hover {
+            opacity: 0.9;
+        }
+        
+        .admin-features {
+            margin-top: 1.5rem;
+            border-top: 1px solid #eee;
+            padding-top: 1.5rem;
+        }
+        
+        .admin-features h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+        
+        .admin-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .admin-btn {
+            flex: 1;
+            padding: 0.8rem;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        @media (max-width: 480px) {
+            .admin-container {
+                padding: 1.5rem;
+            }
+            
+            .admin-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <div class="admin-badge">ADMIN</div>
+        
+        <div class="header">
+            <i class="fas fa-user-shield"></i> ADMIN PROFILE
+        </div>
+        
+        <div class="profile-container">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Admin Profile" class="profile-img" id="profileImage">
+            <div class="change-photo" onclick="document.getElementById('fileInput').click()">
+                <i class="fas fa-camera"></i>
+                <input type="file" id="fileInput" accept="image/*" style="display: none;" onchange="previewImage()">
+            </div>
+        </div>
+        
+        <form id="adminProfileForm">
+            <div class="form-group">
+                <label for="fullName"><i class="fas fa-signature"></i> Full Name</label>
+                <input type="text" id="fullName" placeholder="Admin Name" value="Admin User" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email"><i class="fas fa-envelope"></i> Email</label>
+                <input type="email" id="email" placeholder="admin@waste2worth.com" value="admin@waste2worth.com" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="role"><i class="fas fa-user-tag"></i> Role</label>
+                <select id="role" required>
+                    <option value="superadmin">Super Admin</option>
+                    <option value="admin">Admin</option>
+                    <option value="moderator">Moderator</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="password"><i class="fas fa-lock"></i> Change Password</label>
+                <input type="password" id="password" placeholder="Leave blank to keep current">
+            </div>
+            
+            <button type="submit" class="button">
+                <a href="homepageadmin.html" class="button">
+                    <i class="fas fa-save"></i> SAVE CHANGES
+                </a>
+                
+            </button>
+        </form>
+        
+    </div>
+
+    <script>
+        // Image preview function
+        function previewImage() {
+            const file = document.getElementById('fileInput').files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('profileImage').src = e.target.result;
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        // Form submission
+        document.getElementById('adminProfileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const password = document.getElementById('password').value;
+            if (password && password.length < 8) {
+                alert('Password must be at least 8 characters');
+                return;
+            }
+            
+            // In a real app, you would send this to your backend
+            alert('Admin profile updated successfully!');
+            console.log('Profile updated:', {
+                name: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                role: document.getElementById('role').value,
+                passwordChanged: password ? true : false
+            });
+        });
+        
+        function showAdminConsole() {
+            alert('Opening admin console...');
+            // window.location.href = "admin-console.html";
+        }
+        
+        function showSystemSettings() {
+            alert('Opening system settings...');
+            // window.location.href = "system-settings.html";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page - WASTE2WORTH</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary: #d4af37;
+            --secondary: #8B5A2B;
+            --accent: #FFD700;
+            --dark: #1a1a1a;
+            --light: #f8f8f8;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #f8f8f8 100%);
+            margin: 0;
+            padding: 0;
+            color: var(--dark);
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: linear-gradient(to right, var(--secondary), #5d3a1a);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 10;
+        }
+        
+        .header::after {
+            content: "";
+            display: block;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, var(--accent), #ffcc00);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+        }
+        
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .button {
+            background: linear-gradient(45deg, var(--accent), #ffcc00);
+            color: var(--dark);
+            font-weight: bold;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+            transition: all 0.3s ease;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        
+        .button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+            background: linear-gradient(45deg, #ffcc00, var(--accent));
+        }
+        
+        .content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .hero {
+            width: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://sm.mashable.com/t/mashable_sea/photo/default/used-cooking-oil-malaysia-singapore-dispose-southeast-asia-g_sgkp.2496.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 60px 40px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+        
+        .features-container {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .features-left, .features-right {
+            width: 48%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+            width: 100%;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-card i {
+            font-size: 40px;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        
+        .news-container {
+            width: 100%;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+        }
+        
+        .news-container h2 {
+            font-size: 28px;
+            color: var(--secondary);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--accent);
+        }
+        
+        .news-item {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .news-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .news-item h3 {
+            font-size: 20px;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+        
+        .news-item p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .news-item .date {
+            font-size: 14px;
+            color: #999;
+            margin-top: 10px;
+        }
+        
+        .subscribe-container {
+            width: 100%;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .subscribe-container h2 {
+            font-size: 28px;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        
+        .subscribe-container p {
+            color: #666;
+            margin-bottom: 25px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .subscribe-form {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .subscribe-form input {
+            padding: 12px 20px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            flex-grow: 1;
+            min-width: 200px;
+            font-size: 16px;
+        }
+        
+        .subscribe-form button {
+            padding: 12px 30px;
+        }
+        
+        .benefits-list {
+            text-align: left;
+            max-width: 500px;
+            margin: 25px auto;
+        }
+        
+        .benefits-list li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .benefits-list i {
+            color: var(--accent);
+            margin-right: 10px;
+        }
+        
+        .footer {
+            background: linear-gradient(to right, var(--secondary), #5d3a1a);
+            color: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 30px 20px;
+            width: 100%;
+            position: relative;
+        }
+        
+        .footer::before {
+            content: "";
+            display: block;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, var(--accent), #ffcc00);
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        
+        .footer div {
+            text-align: center;
+            padding: 0 15px;
+        }
+        
+        .footer img {
+            width: 50px;
+            height: 50px;
+            margin-bottom: 15px;
+            filter: brightness(0) invert(1);
+        }
+        
+        .footer button {
+            background: linear-gradient(45deg, var(--accent), #ffcc00);
+            color: var(--dark);
+            font-weight: bold;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .footer button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+        }
+        
+        /* Enhanced Profile Button Styles */
+        .profile-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .profile-container:hover {
+            transform: translateY(-2px);
+        }
+        
+        .profile-container img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent);
+            transition: all 0.3s ease;
+        }
+        
+        .profile-container:hover img {
+            border-color: #ffcc00;
+            box-shadow: 0 4px 10px rgba(255, 215, 0, 0.4);
+        }
+        
+        .profile-btn {
+            background: linear-gradient(45deg, var(--accent), #ffcc00);
+            color: var(--dark);
+            font-weight: bold;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 30px;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+            transition: all 0.3s ease;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .profile-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+            background: linear-gradient(45deg, #ffcc00, var(--accent));
+        }
+        
+        .profile-btn i {
+            font-size: 16px;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 80%;
+            max-width: 500px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+            position: relative;
+            animation: modalopen 0.5s;
+        }
+        
+        @keyframes modalopen {
+            from {opacity: 0; transform: translateY(-50px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+        
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #aaa;
+            cursor: pointer;
+        }
+        
+        .close:hover {
+            color: var(--secondary);
+        }
+        
+        .modal-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .modal-buttons button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-buttons .yes-btn {
+            background: linear-gradient(45deg, var(--accent), #ffcc00);
+            color: var(--dark);
+        }
+        
+        .modal-buttons .no-btn {
+            background: #f1f1f1;
+            color: var(--dark);
+        }
+        
+        .modal-buttons button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .features-container {
+                flex-direction: column;
+            }
+            
+            .features-left, .features-right {
+                width: 100%;
+            }
+            
+            .nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .subscribe-form {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .subscribe-form input {
+                width: 100%;
+            }
+            
+            .modal-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .modal-buttons button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">WELCOME TO WASTE2WORTH</div>
+    
+    <div class="nav">
+        <a href="#" class="button" id="bookNowBtn"><i class="fas fa-calendar-alt"></i> BOOK NOW</a>
+        <a href="learn_more.html" class="button"><i class="fas fa-newspaper"></i> NEWS</a>
+        <div class="profile-container" onclick="window.location.href='profile.html'">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Profile">
+            <button class="profile-btn">
+                <i class="fas fa-user"></i> Profile
+            </button>
+        </div>
+    </div>
+    
+    <div class="content">
+        <div class="hero">
+            <h1>Transforming Waste into Worth</h1>
+            <p>We transform waste cooking oil into valuable, sustainable products. Together we can make a difference for our planet.</p>
+            <button 
+            onclick="window.location.href='learn_more.html'" class="button"><i class="fas fa-leaf"></i> LEARN MORE
+            </button>
+        </div>
+        
+        <div class="features-container">
+            <div class="features-left">
+                <div class="feature-card">
+                    <i class="fas fa-recycle"></i>
+                    <h3>Sustainable Solutions</h3>
+                    <p>Our innovative technology converts waste materials into valuable biodiesel, reducing landfill waste and carbon emissions.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Economic Benefits</h3>
+                    <p>Create additional revenue streams by converting your waste products into profitable biodiesel fuel.</p>
+                </div>
+            </div>
+            
+            <div class="features-right">
+                <div class="feature-card">
+                    <i class="fas fa-globe"></i>
+                    <h3>Environmental Impact</h3>
+                    <p>Reduce greenhouse gas emissions by over 80% compared to traditional fossil fuels.</p>
+                </div>
+
+                <div class="feature-card">
+                    <i class="fas fa-recycle"></i>
+                    <h3>Waste Reduction</h3>
+                    <p>Transform used cooking oil into valuable biodiesel, reducing landfill waste and pollution.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="subscribe-container">
+            <h2><i class="fas fa-envelope"></i> Become a Subscriber</h2>
+            <p>Join our community and get exclusive updates, special offers, and the latest news about sustainable energy solutions.</p>
+            
+            <div class="benefits-list">
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Weekly newsletter with industry insights</li>
+                    <li><i class="fas fa-check-circle"></i> Exclusive discounts on our products</li>
+                    <li><i class="fas fa-check-circle"></i> Early access to new features</li>
+                    <li><i class="fas fa-check-circle"></i> Invitations to special events</li>
+                </ul>
+            </div>
+            
+            <form class="subscribe-form" id="subscribeForm">
+                <button class="button" onclick="redirectToSubscribersPackage()">Subscribe</button>
+            </form>
+        </div>
+        
+        <div class="news-container">
+            <h2><i class="fas fa-newspaper"></i> Latest News</h2>
+            <div id="news-items">
+                <!-- News items will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <div>
+            <img src="https://cdn-icons-png.flaticon.com/512/157/157933.png" alt="More">
+            <br>
+            <button class="button">More</button>
+        </div>
+        <div>
+            <img src="https://cdn-icons-png.flaticon.com/512/3132/3132693.png" alt="Point Icon">
+            <br>
+            <button class="button" onclick="window.location.href='point_page.html'">Points</button>
+        </div>
+        <div>
+            <img src="https://cdn-icons-png.flaticon.com/512/263/263115.png" alt="Home">
+            <br>
+            <button class="button">Home</button>
+        </div>
+    </div>
+
+    <!-- Subscription Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2><i class="fas fa-check-circle" style="color: #4CAF50;"></i> Subscription Successful!</h2>
+            <p>Thank you for subscribing to WASTE2WORTH. You'll now receive our latest updates and exclusive offers.</p>
+            <button class="button" style="margin-top: 20px;" onclick="closeModal()">Continue</button>
+        </div>
+    </div>
+
+    <!-- Subscriber Check Modal -->
+    <div id="subscriberCheckModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeSubscriberCheckModal()">&times;</span>
+            <h2><i class="fas fa-question-circle" style="color: var(--accent);"></i> Are you a subscriber?</h2>
+            <p>Subscribers get exclusive benefits and priority booking. Please let us know if you're a subscriber to direct you to the appropriate booking page.</p>
+            <div class="modal-buttons">
+                <button class="yes-btn" onclick="redirectToSubscriberAppointment()">Yes, I'm a subscriber</button>
+                <button class="no-btn" onclick="redirectToNormalAppointment()">No, I'm not a subscriber</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Random news generator
+        const newsItems = [
+            {
+                title: "WASTE2WORTH Wins Green Innovation Award 2023",
+                content: "Our company has been recognized for its groundbreaking work in sustainable biodiesel production, receiving the prestigious Green Innovation Award.",
+                date: "March 15, 2023"
+            },
+            {
+                title: "New Partnership with Major Retail Chains",
+                content: "We've partnered with several national retail chains to collect their waste cooking oil for conversion into high-quality biodiesel.",
+                date: "February 28, 2023"
+            },
+            {
+                title: "Production Capacity Increased by 40%",
+                content: "With our new facility now operational, we've increased our biodiesel production capacity to meet growing demand.",
+                date: "January 10, 2023"
+            },
+            {
+                title: "Community Recycling Program Launched",
+                content: "Our new community program allows households to contribute used cooking oil in exchange for discounts on biodiesel products.",
+                date: "December 5, 2022"
+            },
+            {
+                title: "Research Breakthrough Improves Efficiency",
+                content: "Our R&D team has developed a new process that increases biodiesel conversion efficiency by 15%.",
+                date: "November 18, 2022"
+            }
+        ];
+        
+        // Function to display random news items
+        function displayRandomNews() {
+            const newsContainer = document.getElementById('news-items');
+            newsContainer.innerHTML = '';
+            
+            // Shuffle array and pick first 3 items
+            const shuffled = [...newsItems].sort(() => 0.5 - Math.random());
+            const selectedNews = shuffled.slice(0, 3);
+            
+            selectedNews.forEach(item => {
+                const newsItem = document.createElement('div');
+                newsItem.className = 'news-item';
+                newsItem.innerHTML = `
+                    <h3>${item.title}</h3>
+                    <p>${item.content}</p>
+                    <div class="date">${item.date}</div>
+                `;
+                newsContainer.appendChild(newsItem);
+            });
+        }
+        
+        // Subscription form handling
+        document.getElementById('subscribeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const modal = document.getElementById('successModal');
+            modal.style.display = 'block';
+            this.reset();
+        });
+        
+        // Book Now button click handler
+        document.getElementById('bookNowBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('subscriberCheckModal').style.display = 'block';
+        });
+        
+        // Modal close functions
+        function closeModal() {
+            document.getElementById('successModal').style.display = 'none';
+        }
+        
+        function closeSubscriberCheckModal() {
+            document.getElementById('subscriberCheckModal').style.display = 'none';
+        }
+
+        // Redirect functions
+        function redirectToSubscribersPackage() {
+            window.location.href = 'subscribers_package.html';
+        }
+        
+        function redirectToSubscriberAppointment() {
+            window.location.href = 'subscribers_appointment.html';
+        }
+        
+        function redirectToNormalAppointment() {
+            window.location.href = 'normal_appointment.html';
+        }
+        
+        // Profile button click handler
+        document.querySelector('.profile-container').addEventListener('click', function() {
+            window.location.href = 'profile.html';
+        });
+        
+        // Close modals when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target == document.getElementById('successModal')) {
+                closeModal();
+            }
+            if (e.target == document.getElementById('subscriberCheckModal')) {
+                closeSubscriberCheckModal();
+            }
+        });
+        
+        // Display news when page loads
+        window.onload = function() {
+            displayRandomNews();
+            
+            // Change news every 30 seconds (optional)
+            setInterval(displayRandomNews, 30000);
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Subscription - WASTE2WORTH</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary: #d4af37;
+            --secondary: #8B5A2B;
+            --accent: #FFD700;
+            --dark: #3a2a0f;
+            --light: #fff9e6;
+            --success: #4CAF50;
+            --error: #e74c3c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            background: url('https://images.unsplash.com/photo-1605000797499-95a51c5269ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            position: relative;
+            color: white;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: 1;
+        }
+        
+        .container {
+            position: relative;
+            z-index: 2;
+            background-color: var(--light);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            border: 2px solid var(--primary);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            transition: all 0.5s ease;
+            color: var(--dark);
+        }
+        
+        .container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+        
+        .header {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            font-weight: 600;
+            font-size: 1.5rem;
+            color: var(--secondary);
+            border-radius: 8px;
+            background: linear-gradient(to right, rgba(255, 215, 0, 0.2), rgba(255, 215, 0, 0.1));
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.4),
+                transparent
+            );
+            transition: 0.5s;
+        }
+        
+        .header:hover::before {
+            left: 100%;
+        }
+        
+        .offer {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--error);
+            margin: 1rem 0;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+        
+        .form-group {
+            margin-bottom: 1.2rem;
+            position: relative;
+            text-align: left;
+        }
+        
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+            font-size: 0.95rem;
+        }
+        
+        .input-container {
+            position: relative;
+        }
+        
+        .input-container i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--secondary);
+            z-index: 2;
+        }
+        
+        select, input {
+            width: 100%;
+            padding: 0.9rem 1rem 0.9rem 3rem;
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            background-color: white;
+            font-size: 1rem;
+            color: var(--dark);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+        
+        select:focus, input:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(139, 90, 43, 0.2);
+        }
+        
+        .button {
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            color: var(--dark);
+            font-weight: 600;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.6);
+        }
+        
+        .button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.4),
+                transparent
+            );
+            transition: 0.5s;
+        }
+        
+        .button:hover::before {
+            left: 100%;
+        }
+        
+        .show-btn {
+            background: linear-gradient(45deg, var(--success), #2E7D32);
+            color: white;
+            padding: 0.7rem;
+            font-size: 0.9rem;
+            margin: 0.5rem 0 1rem 0;
+            width: auto;
+            display: inline-block;
+            min-width: 200px;
+        }
+        
+        .show-btn:hover {
+            background: linear-gradient(45deg, #2E7D32, var(--success));
+        }
+        
+        .proceed-btn {
+            margin-top: 1.5rem;
+        }
+        
+        .nav-btn {
+            position: absolute;
+            top: 20px;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            border: none;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            color: var(--dark);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            z-index: 3;
+        }
+        
+        .nav-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .back-btn {
+            left: 20px;
+        }
+        
+        .forward-btn {
+            right: 20px;
+        }
+        
+        .offer-select {
+            position: relative;
+        }
+        
+        .offer-select::after {
+            content: '\f078';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--secondary);
+            pointer-events: none;
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 1.5rem;
+            }
+            
+            .header {
+                font-size: 1.3rem;
+            }
+            
+            .offer {
+                font-size: 1.3rem;
+            }
+            
+            .show-btn {
+                min-width: 160px;
+                padding: 0.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="nav-btn back-btn" onclick="window.history.back()">
+        <i class="fas fa-arrow-left"></i>
+    </button>
+    
+    <div class="container">
+        <div class="header">
+            <i class="fas fa-heart"></i> WE SERVE, WE CARE
+        </div>
+        
+        <div class="offer">OUR EXCLUSIVE OFFER!</div>
+        
+        <div class="form-group offer-select">
+            <label for="offer"><i class="fas fa-gift"></i> Select Your Offer</label>
+            <div class="input-container">
+                <i class="fas fa-tag"></i>
+                <select id="offer" required>
+                    <option value="">Choose an offer</option>
+                    <option value="premium">Premium Subscription - MYR 55/month</option>
+                </select>
+            </div>
+        </div>
+        
+        <button class="button show-btn" id="showDetails">
+            <i class="fas fa-search"></i> VIEW OFFER DETAILS
+        </button>
+        
+        <form id="subscriptionForm">
+            <div class="form-group">
+                <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+                <div class="input-container">
+                    <i class="fas fa-at"></i>
+                    <input type="email" id="email" placeholder="yourname@gmail.com" required>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="bankAccount"><i class="fas fa-university"></i> Bank Account Number</label>
+                <div class="input-container">
+                    <i class="fas fa-credit-card"></i>
+                    <input type="text" id="bankAccount" placeholder="1234 5678 9012 3456" required>
+                </div>
+            </div>
+            
+            <button type="button" class="button proceed-btn" onclick="window.location.href='successPayment.html'">
+                <i class="fas fa-check-circle"></i> PROCEED TO PAYMENT
+            </button>            
+        </form>
+    </div>
+
+    <script>
+        // Animation on load
+        document.querySelector('.container').style.opacity = '0';
+        document.querySelector('.container').style.transform = 'translateY(20px)';
+        
+        setTimeout(() => {
+            document.querySelector('.container').style.transition = 'all 0.5s ease-out';
+            document.querySelector('.container').style.opacity = '1';
+            document.querySelector('.container').style.transform = 'translateY(0)';
+        }, 100);
+        
+        // Show offer details
+        document.getElementById('showDetails').addEventListener('click', function() {
+            const selectedOffer = document.getElementById('offer').value;
+            
+            if (!selectedOffer) {
+                alert('Please select an offer first');
+                return;
+            }
+            
+            let details = '';
+            switch(selectedOffer) {
+                case 'premium':
+                    details = 'Premium Subscription includes:\n- Weekly pickup service\n- Priority scheduling\n- Monthly recycling report\n- Exclusive member discounts';
+                    break;
+                case 'gold':
+                    details = 'Gold Package includes:\n- All Premium benefits\n- Twice weekly pickup\n- Dedicated account manager\n- Free merchandise every quarter';
+                    break;
+                case 'platinum':
+                    details = 'Platinum Service includes:\n- All Gold benefits\n- Daily pickup available\n- 24/7 customer support\n- VIP event invitations\n- Annual sustainability report';
+                    break;
+            }
+            
+            alert(details);
+        });
+        
+        // Form submission
+        document.getElementById('subscriptionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const bankAccount = document.getElementById('bankAccount').value;
+            const offer = document.getElementById('offer').value;
+            
+            if (!email || !bankAccount || !offer) {
+                alert('Please fill in all fields before proceeding');
+                return;
+            }
+            
+            if (!email.includes('@')) {
+                alert('Please enter a valid email address');
+                return;
+            }
+            
+            if (bankAccount.replace(/\s/g, '').length < 12) {
+                alert('Please enter a valid bank account number');
+                return;
+            }
+            
+            // In a real app, you would process the payment here
+            alert('Subscription confirmed! Redirecting to payment gateway...');
+            // window.location.href = "payment.html";
+        });
+    </script>
+</body>
+</html>
